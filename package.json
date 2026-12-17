@@ -8,7 +8,10 @@
     "url": "https://github.com/bpmn-io/bpmn-js-diffing"
   },
   "scripts": {
-    "test": "mocha test/spec/differ.js"
+    "test": "mocha test/spec/differ.js",
+    "build:diffing": "browserify ./index.js -s BpmnJsDiffing -o app/diffing-standalone.js",
+    "build:viewer": "grunt browserify:standaloneViewer --force",
+    "build": "npm run build:diffing"
   },
   "keywords": [
     "bpmnjs"

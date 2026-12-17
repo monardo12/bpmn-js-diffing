@@ -4,7 +4,8 @@
   var $ = require('jquery'),
       _ = require('lodash'),
       BpmnViewer = require('bpmn-js'),
-      Diffing = require('bpmn-js-diffing');
+      // Prefer the rebuilt semantic differ when the standalone bundle is present
+      Diffing = (typeof BpmnJsDiffing !== 'undefined') ? BpmnJsDiffing : require('bpmn-js-diffing');
 
   var tabCounter = 0;
   var tabs = [];
@@ -252,6 +253,68 @@
 
   // --- Diff Rendering & Interaction ---
 
+  var GROUP_LABELS = {
+    property: 'property',
+    attribute: 'attribute',
+    script: 'script',
+    condition: 'condition',
+    mapping: 'mapping',
+    listener: 'listener',
+    documentation: 'documentation'
+  };
+
+  function getEntryDetails(obj, type) {
+    if (!obj) {
+      return [];
+    }
+
+    if (type === 'changed' && obj.details) {
+      return obj.details;
+    }
+
+    if (obj._diffSnapshot && obj._diffSnapshot.details) {
+      return obj._diffSnapshot.details;
+    }
+
+    // Fallback: synthesize details from attrs map
+    if (type === 'changed' && obj.attrs) {
+      return Object.keys(obj.attrs).map(function(path) {
+        return {
+          group: 'property',
+          path: path,
+          oldValue: obj.attrs[path].oldValue,
+          newValue: obj.attrs[path].newValue
+        };
+      });
+    }
+
+    return [];
+  }
+
+  function summarizeDetails(details) {
+    if (!details || !details.length) {
+      return '';
+    }
+
+    var counts = {};
+    details.forEach(function(d) {
+      var key = d.group || 'property';
+      counts[key] = (counts[key] || 0) + 1;
+    });
+
+    return Object.keys(counts).map(function(key) {
+      var n = counts[key];
+      var label = GROUP_LABELS[key] || key;
+      if (n === 1) {
+        return label;
+      }
+      if (label === 'property') {
+        return n + ' properties';
+      }
+      return n + ' ' + label + 's';
+    }).join(', ');
+  }
+
   function renderDifferences(result) {
     var $list = $('#changes-list');
     $list.empty();
@@ -269,6 +332,11 @@
       $.each(result[cat.key], function(id, obj) {
         var element = (cat.type === 'changed') ? obj.model : obj;
         var name = element.name || element.id || id;
+        var details = getEntryDetails(obj, cat.type);
+        var summary = summarizeDetails(details);
+        var typeLabel = (element.$type || '').replace('bpmn:', '');
+        var metaText = typeLabel + ' (' + id + ')' + (summary ? ' — ' + summary : '');
+        var canCompare = cat.type !== 'layout-changed' && details.length > 0;
 
         var $item = $('<div class="change-item">')
           .attr('data-id', id)
@@ -278,10 +346,10 @@
               $('<div class="change-type">').addClass(cat.type),
               $('<div class="change-name">').text(name)
             ),
-            $('<div class="change-meta">').text(element.$type.replace('bpmn:', '') + ' (' + id + ')'),
+            $('<div class="change-meta">').text(metaText),
             $('<div class="change-actions">').append(
               $('<button class="action-btn toggle-visibility" title="Toggle visibility">').text('👁'),
-              (cat.type === 'changed' ? $('<button class="action-btn view-metadata">').text('Compare') : '')
+              (canCompare ? $('<button class="action-btn view-metadata">').text('Compare') : '')
             )
           );
 
@@ -302,7 +370,7 @@
 
         $item.find('.view-metadata').on('click', function(e) {
           e.stopPropagation();
-          showMetadata(id, obj.attrs);
+          showMetadata(id, name, details);
         });
 
         $list.append($item);
@@ -439,105 +507,147 @@
 
   // --- Metadata Comparison ---
 
-  function formatValue(val) {
-    if (val === undefined || val === null) {
+  var MULTILINE_GROUPS = {
+    script: true,
+    condition: true,
+    documentation: true,
+    listener: true
+  };
+
+  var GROUP_SECTION_TITLES = {
+    property: 'Properties',
+    attribute: 'Attributes',
+    script: 'Script',
+    condition: 'Condition',
+    mapping: 'Parameters & Mappings',
+    listener: 'Listeners',
+    documentation: 'Documentation'
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatCellValue(val) {
+    if (val === undefined || val === null || val === '') {
       return '—';
     }
 
-    if (Array.isArray(val)) {
-      if (val.length === 0) return '[]';
-      // It might be a diff array from jsondiffpatch or just a list of items
-      var isDiffArray = val.length === 3 && val[2] === 0; // jsondiffpatch moved item indicator, or similar Array semantics
-      if (val.length === 1 && val[0] === '') return '[Empty]'; 
-
-      var items = val.map(function(item) {
-        return '<li>' + formatValue(item) + '</li>';
-      });
-      return '<ul style="margin: 0; padding-left: 20px;">' + items.join('') + '</ul>';
-    }
-
-    if (typeof val === 'object') {
-      // Handle BPMN Documentation
-      if (val.$type === 'bpmn:Documentation') {
-        return val.text || '(empty documentation)';
-      }
-
-      // Handle Camunda Listeners
-      if (val.$type === 'camunda:ExecutionListener' || val.$type === 'camunda:TaskListener') {
-        var eventStr = val.event ? ' (event: ' + val.event + ')' : '';
-        var execStr = val.class || val.delegateExpression || val.expression || 'none';
-        return '<b>' + val.$type.replace('camunda:', '') + '</b>' + eventStr + ': ' + execStr;
-      }
-
-      // Handle Camunda In/Out Mappings
-      if (val.$type === 'camunda:In' || val.$type === 'camunda:Out') {
-        var mappingStr = (val.source || val.sourceExpression || '???') + ' ➔ ' + (val.target || '???');
-        if (val.businessKey) {
-          mappingStr = 'Business Key: ' + val.businessKey;
-        }
-        return '<b>' + val.$type.replace('camunda:', '') + '</b>: ' + mappingStr;
-      }
-
-      // Handle Camunda Field extensions
-      if (val.$type === 'camunda:Field') {
-          return '<b>Field (' + val.name + ')</b>: ' + (val.stringValue || val.expression || 'none');
-      }
-
-      // Handle ExtensionElements wrapping
-      if (val.$type === 'bpmn:ExtensionElements') {
-        if (val.values && val.values.length > 0) {
-           return formatValue(val.values);
-        }
-        return '(empty extensions)';
-      }
-
-      // If it's a generic object with a type, show its type and properties
-      if (val.$type) {
-         var props = [];
-         for (var key in val) {
-            if (key !== '$type' && key !== '$parent' && typeof val[key] !== 'object' && typeof val[key] !== 'function') {
-                props.push(key + ': ' + val[key]);
-            }
-         }
-         return '<i>' + val.$type + '</i><br/>' + props.join('<br/>');
-      }
-
-      // Fallback for JS diff objects or deeply nested simple objects
-      try {
-        return '<pre style="margin:0; white-space: pre-wrap; font-size: 0.85em;">' + JSON.stringify(val, null, 2) + '</pre>';
-      } catch (e) {
-        return '[object Object]';
-      }
-    }
-
-    // Primitives
-    return String(val);
+    return escapeHtml(String(val));
   }
 
-  function showMetadata(id, attrs) {
+  function isMultilineDetail(detail) {
+    if (MULTILINE_GROUPS[detail.group]) {
+      return true;
+    }
+
+    var oldStr = detail.oldValue == null ? '' : String(detail.oldValue);
+    var newStr = detail.newValue == null ? '' : String(detail.newValue);
+
+    return oldStr.indexOf('\n') !== -1 ||
+           newStr.indexOf('\n') !== -1 ||
+           oldStr.length > 80 ||
+           newStr.length > 80;
+  }
+
+  function renderTextCompare(detail) {
+    return $(
+      '<div class="detail-text-compare">' +
+        '<div class="detail-text-path">' + escapeHtml(detail.path) + '</div>' +
+        '<div class="detail-text-cols">' +
+          '<div class="detail-text-col val-old">' +
+            '<div class="detail-text-label">Old</div>' +
+            '<pre>' + formatCellValue(detail.oldValue) + '</pre>' +
+          '</div>' +
+          '<div class="detail-text-col val-new">' +
+            '<div class="detail-text-label">New</div>' +
+            '<pre>' + formatCellValue(detail.newValue) + '</pre>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function showMetadata(id, name, details) {
     var $overlay = $('#metadata-overlay');
     var $content = $('#metadata-content');
     $content.empty();
 
-    var $table = $('<table class="metadata-table">').append(
-      $('<thead>').append(
-        $('<tr>').append($('<th>Attr</th>'), $('<th>Old Value</th>'), $('<th>New Value</th>'))
-      )
-    );
+    $overlay.find('.metadata-header .app-title').text(name || id);
 
-    var $tbody = $('<tbody>');
-    $.each(attrs, function(name, change) {
-      $tbody.append(
-        $('<tr>').append(
-          $('<td>').css('font-weight', 'bold').text(name),
-          $('<td class="val-old">').html(formatValue(change.oldValue)),
-          $('<td class="val-new">').html(formatValue(change.newValue))
-        )
-      );
+    if (!details || !details.length) {
+      $content.append($('<div class="empty-state">').text('No detail differences recorded'));
+      $overlay.css('display', 'flex');
+      return;
+    }
+
+    var grouped = {};
+    var order = ['property', 'attribute', 'script', 'condition', 'mapping', 'listener', 'documentation'];
+
+    details.forEach(function(d) {
+      var g = d.group || 'property';
+      if (!grouped[g]) {
+        grouped[g] = [];
+      }
+      grouped[g].push(d);
     });
 
-    $table.append($tbody);
-    $content.append($table);
+    order.forEach(function(group) {
+      var items = grouped[group];
+      if (!items || !items.length) {
+        return;
+      }
+
+      var $section = $('<section class="detail-section">').append(
+        $('<h3 class="detail-section-title">').text(GROUP_SECTION_TITLES[group] || group)
+      );
+
+      var tableItems = [];
+      var textItems = [];
+
+      items.forEach(function(detail) {
+        if (isMultilineDetail(detail)) {
+          textItems.push(detail);
+        } else {
+          tableItems.push(detail);
+        }
+      });
+
+      if (tableItems.length) {
+        var $table = $('<table class="metadata-table">').append(
+          $('<thead>').append(
+            $('<tr>').append(
+              $('<th>').text('Path'),
+              $('<th>').text('Old'),
+              $('<th>').text('New')
+            )
+          )
+        );
+        var $tbody = $('<tbody>');
+        tableItems.forEach(function(detail) {
+          $tbody.append(
+            $('<tr>').append(
+              $('<td>').addClass('detail-path').text(detail.path),
+              $('<td class="val-old">').html(formatCellValue(detail.oldValue)),
+              $('<td class="val-new">').html(formatCellValue(detail.newValue))
+            )
+          );
+        });
+        $table.append($tbody);
+        $section.append($table);
+      }
+
+      textItems.forEach(function(detail) {
+        $section.append(renderTextCompare(detail));
+      });
+
+      $content.append($section);
+    });
+
     $overlay.css('display', 'flex');
   }
 

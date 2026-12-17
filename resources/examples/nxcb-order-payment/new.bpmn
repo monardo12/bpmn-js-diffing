@@ -1,0 +1,1399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1s7j0pr" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.38.1" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.15.0">
+  <bpmn:collaboration id="Collaboration_17ghcib">
+    <bpmn:participant id="Participant_137qb5u" name="NxCB Order - payment" processRef="nxcb-order-payment" />
+    <bpmn:textAnnotation id="TextAnnotation_1rv0p6f">
+      <bpmn:text>Global cancel notification to cancel order when possible</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0vjo4hb" sourceRef="Event_197p4oo" targetRef="TextAnnotation_1rv0p6f" />
+  </bpmn:collaboration>
+  <bpmn:process id="nxcb-order-payment" name="50 - NxCB Order - Payment" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_0stmf4y">
+      <bpmn:lane id="Lane_03e862p" name="common">
+        <bpmn:flowNodeRef>Gateway_1f4jm8w</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0dyqvgr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1k2p4am</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1av6f8t</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_180o5pq</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0oqhyv5" name="cancelation">
+        <bpmn:flowNodeRef>Event_0z3cknb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_197p4oo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1uaie6e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0uyjtsu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1yomesf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0ojqton</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0zj37i0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1cyg6cg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_19kusr1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_15g3vp6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0m54dy7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_15hjttr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1mp8gl4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1sxswnh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1ynpu2x</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1ao95pn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1uwokiw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0fup5x7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0hwc3f8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_13kpk06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0qsgcpl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1jzzmdf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0y5dth4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0dp0k1l</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_08u02ck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0p9a3ql</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1et07s7" name="capture">
+        <bpmn:flowNodeRef>Activity_0ldua72</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1lly75f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_07ae14i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0b749w0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0r38zn6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1874xd6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0kohpkj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0kp0r25</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1jxq5d3</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:exclusiveGateway id="Gateway_1f4jm8w">
+      <bpmn:incoming>Flow_0l657q3</bpmn:incoming>
+      <bpmn:outgoing>Flow_1vrzsj3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08600gm</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="Gateway_0dyqvgr">
+      <bpmn:incoming>Flow_0so3akc</bpmn:incoming>
+      <bpmn:outgoing>Flow_119z76l</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0217x7e</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Gateway_1k2p4am">
+      <bpmn:incoming>Flow_0ml5elz</bpmn:incoming>
+      <bpmn:outgoing>Flow_056ktry</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1rt1tc4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0f848ae</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_0z3cknb">
+      <bpmn:incoming>Flow_0k18wmk</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="Event_197p4oo" name="Cancel notification">
+      <bpmn:incoming>Flow_0217x7e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0k18wmk</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1vhtbsp" messageRef="Message_0dclunk" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="Javascript">var paymentMethodType = execution.getVariable("paymentMethodType");
+
+//To avoid issues on new deployments set default values 
+if(paymentMethodType == null) {
+  execution.setVariable("paymentMethodType", null);
+}
+
+execution.setVariable("paymentCaptureResult", null);
+execution.setVariable("captureError", false);
+execution.setVariable("orderToCancel", false);
+execution.setVariable("ordersAcceptedByEvolutel", null);</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0so3akc</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:intermediateCatchEvent id="Event_1av6f8t" name="Authorization notification result">
+      <bpmn:incoming>Flow_056ktry</bpmn:incoming>
+      <bpmn:outgoing>Flow_0l657q3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0nh2py5" messageRef="Message_0qky57c" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:subProcess id="Activity_180o5pq">
+      <bpmn:incoming>Flow_119z76l</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ml5elz</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_1x4sv4c">
+        <bpmn:outgoing>Flow_0peplpv</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:callActivity id="Activity_0430fz0" name="update promise state to &#34;WAITING_DEBIT_PAYMENT&#34;" calledElement="update-order-state">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in sourceExpression="${&#34;WAITING_DEBIT_PAYMENT&#34;}" target="state" />
+          <camunda:in sourceExpression="${&#34;WAITING_DEBIT_PAYMENT&#34;}" target="lineState" />
+          <camunda:in sourceExpression="${&#34;PROMISE_LINES_AND_STATE&#34;}" target="updateType" />
+          <camunda:in source="origin" target="origin" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0peplpv</bpmn:incoming>
+        <bpmn:outgoing>Flow_0xj296z</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_0peplpv" sourceRef="Event_1x4sv4c" targetRef="Activity_0430fz0" />
+      <bpmn:endEvent id="Event_1ml7pfn">
+        <bpmn:incoming>Flow_0xj296z</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0xj296z" sourceRef="Activity_0430fz0" targetRef="Event_1ml7pfn" />
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="Gateway_1yomesf">
+      <bpmn:incoming>Flow_1rt1tc4</bpmn:incoming>
+      <bpmn:incoming>Flow_102cj1j</bpmn:incoming>
+      <bpmn:incoming>Flow_1m7xy2u</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uhij6g</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_0ojqton">
+      <bpmn:incoming>Flow_066nzjy</bpmn:incoming>
+      <bpmn:incoming>Flow_0rsgjl0</bpmn:incoming>
+      <bpmn:outgoing>Flow_102cj1j</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Activity_0ldua72" name="Capture payment" calledElement="order-capture">
+      <bpmn:extensionElements>
+        <camunda:out source="paymentCaptureResult" target="paymentCaptureResult" />
+        <camunda:in source="commercialOrderId" target="commercialOrderId" />
+        <camunda:in source="promiseOrderId" target="promiseOrderId" />
+        <camunda:in source="amountToCapture" target="amountToCapture" />
+        <camunda:in sourceExpression="${&#34;LECLERC&#34;}" target="orderType" />
+        <camunda:in sourceExpression="${null}" target="logisticalOrderId" />
+        <camunda:in sourceExpression="${null}" target="shopId" />
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+        <camunda:in sourceExpression="${null}" target="commissionToCapture" />
+        <camunda:in source="orderSubType" target="orderSubType" />
+        <camunda:out source="transactionId" target="transactionId" />
+        <camunda:in source="captureLevel" target="captureLevel" />
+        <camunda:in source="paymentMethodType" target="paymentMethodType" />
+        <camunda:in source="amountByPromiseId" target="amountByPromiseId" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ueqnty</bpmn:incoming>
+      <bpmn:outgoing>Flow_05t429u</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Gateway_0zj37i0">
+      <bpmn:incoming>Flow_0uhij6g</bpmn:incoming>
+      <bpmn:incoming>Flow_0tzg68d</bpmn:incoming>
+      <bpmn:outgoing>Flow_169wvsh</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_1lly75f" default="Flow_0t70ofs">
+      <bpmn:incoming>Flow_1188c0c</bpmn:incoming>
+      <bpmn:outgoing>Flow_0t70ofs</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0tzg68d</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_1cyg6cg" default="Flow_0k9yn08">
+      <bpmn:incoming>Flow_169wvsh</bpmn:incoming>
+      <bpmn:outgoing>Flow_1883bkv</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0k9yn08</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_19kusr1">
+      <bpmn:incoming>Flow_1bpfbtw</bpmn:incoming>
+      <bpmn:incoming>Flow_0k9yn08</bpmn:incoming>
+      <bpmn:outgoing>Flow_1wlmdel</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_07ae14i">
+      <bpmn:extensionElements>
+        <camunda:executionListener expression="${execution.setVariable(&#34;refunded&#34;, false)}" event="start" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0t70ofs</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="TerminateEventDefinition_0thwscv" />
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_0b749w0" default="Flow_0rw48z0">
+      <bpmn:incoming>Flow_05t429u</bpmn:incoming>
+      <bpmn:outgoing>Flow_0rw48z0</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1m7xy2u</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="Activity_15g3vp6">
+      <bpmn:incoming>Flow_1883bkv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1bpfbtw</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_1o5ssen">
+        <bpmn:outgoing>Flow_064byse</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:callActivity id="Activity_1sk37pe" name="update promise state to &#34;payment error&#34;" calledElement="update-order-state">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in sourceExpression="${&#34;PAYMENT_ERROR&#34;}" target="state" />
+          <camunda:in sourceExpression="${&#34;PAYMENT_ERROR&#34;}" target="lineState" />
+          <camunda:in sourceExpression="${&#34;PROMISE_LINES_AND_STATE&#34;}" target="updateType" />
+          <camunda:in source="origin" target="origin" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_064byse</bpmn:incoming>
+        <bpmn:outgoing>Flow_09x4hvs</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_064byse" sourceRef="Event_1o5ssen" targetRef="Activity_1sk37pe" />
+      <bpmn:endEvent id="Event_1nt6vhw">
+        <bpmn:incoming>Flow_09x4hvs</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_09x4hvs" sourceRef="Activity_1sk37pe" targetRef="Event_1nt6vhw" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_0m54dy7">
+      <bpmn:incoming>Flow_1wlmdel</bpmn:incoming>
+      <bpmn:outgoing>Flow_0l6ucwf</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_1xztw93">
+        <bpmn:outgoing>Flow_12gf79d</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_01mdf7e">
+        <bpmn:incoming>Flow_17luejm</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_12gf79d" sourceRef="Event_1xztw93" targetRef="Activity_0m6uf8j" />
+      <bpmn:callActivity id="Activity_0m6uf8j" name="Update promise status to CANCELED" calledElement="update-order-state">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in sourceExpression="${&#34;PROMISE_LINES_AND_STATE_WITH_REASON&#34;}" target="updateType" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in sourceExpression="${&#34;CANCELED&#34;}" target="lineState" />
+          <camunda:in sourceExpression="${&#34;CANCELED&#34;}" target="state" />
+          <camunda:in source="cancelOrigin" target="origin" />
+          <camunda:in source="cancelReason" target="reason" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_12gf79d</bpmn:incoming>
+        <bpmn:outgoing>Flow_17luejm</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_17luejm" sourceRef="Activity_0m6uf8j" targetRef="Event_01mdf7e" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_0r38zn6">
+      <bpmn:incoming>Flow_0rw48z0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1188c0c</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_14d8cew">
+        <bpmn:outgoing>Flow_10oyikz</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:callActivity id="Activity_1qpi149" name="update promise state to &#34;IN_PREPARATION&#34;" calledElement="update-order-state">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in sourceExpression="${&#34;IN_PREPARATION&#34;}" target="lineState" />
+          <camunda:in sourceExpression="${&#34;IN_PREPARATION&#34;}" target="state" />
+          <camunda:in sourceExpression="${&#34;PROMISE_LINES_AND_STATE&#34;}" target="updateType" />
+          <camunda:in source="origin" target="origin" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_10oyikz</bpmn:incoming>
+        <bpmn:outgoing>Flow_1mcxmvz</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_10oyikz" sourceRef="Event_14d8cew" targetRef="Activity_1qpi149" />
+      <bpmn:endEvent id="Event_0jgnx7j">
+        <bpmn:incoming>Flow_1mcxmvz</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1mcxmvz" sourceRef="Activity_1qpi149" targetRef="Event_0jgnx7j" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_15hjttr" name="Loop only for order with SUE invoices">
+      <bpmn:incoming>Flow_0x9r4dk</bpmn:incoming>
+      <bpmn:outgoing>Flow_18eg93o</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" camunda:collection="${paymentService.getPromiseIdWithInvoiceSourceDifferentFrom(ordersAcceptedByEvolutel, &#34;EVOLUTEL&#34;)}" camunda:elementVariable="promiseOrderId" />
+      <bpmn:startEvent id="Event_0yu2fqy">
+        <bpmn:outgoing>Flow_1mg8lvv</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_1ycuwvr">
+        <bpmn:incoming>Flow_0jt4w2l</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1mg8lvv" sourceRef="Event_0yu2fqy" targetRef="Activity_0fbvsdl" />
+      <bpmn:callActivity id="Activity_0fbvsdl" name="Generate Invoice number" calledElement="callworker">
+        <bpmn:extensionElements>
+          <camunda:in sourceExpression="${&#34;generate-invoice-number&#34;}" target="name" />
+          <camunda:in sourceExpression="${orderService.sendPromiseOrderMessage(commercialOrderId, promiseOrderId)}" target="message" />
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:out source="invoiceNumber" target="invoiceNumber" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1mg8lvv</bpmn:incoming>
+        <bpmn:outgoing>Flow_1tktyo4</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_1tktyo4" sourceRef="Activity_0fbvsdl" targetRef="Activity_0p8b6bk" />
+      <bpmn:callActivity id="Activity_0p8b6bk" name="Generate Invoice" calledElement="callworker">
+        <bpmn:extensionElements>
+          <camunda:in sourceExpression="${&#34;generate-invoice&#34;}" target="name" />
+          <camunda:in sourceExpression="${paymentService.generateInvoice(commercialOrderId, promiseOrderId, null, invoiceNumber)}" target="message" />
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:out source="invoiceId" target="invoiceId" />
+          <camunda:out source="invoiceDate" target="invoiceDate" />
+          <camunda:out source="transactionId" target="transactionId" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1tktyo4</bpmn:incoming>
+        <bpmn:outgoing>Flow_0syo8z2</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_0syo8z2" sourceRef="Activity_0p8b6bk" targetRef="Activity_0dnevn9" />
+      <bpmn:callActivity id="Activity_0dnevn9" name="Persist invoice data to order" calledElement="callworker">
+        <bpmn:extensionElements>
+          <camunda:in sourceExpression="${&#34;persist-invoice-data&#34;}" target="name" />
+          <camunda:in sourceExpression="${paymentService.persistInvoiceData(promiseOrderId, null, transactionId, null, invoiceId, invoiceDate)}" target="message" />
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0syo8z2</bpmn:incoming>
+        <bpmn:outgoing>Flow_0pi1e3i</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_0pi1e3i" sourceRef="Activity_0dnevn9" targetRef="Activity_0bdj80v" />
+      <bpmn:sendTask id="Activity_0bdj80v" name="Send Order To SEM" camunda:expression="${semService.triggerSendOrderToSEMEvent(commercialOrderId)}">
+        <bpmn:incoming>Flow_0pi1e3i</bpmn:incoming>
+        <bpmn:outgoing>Flow_0jt4w2l</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:sequenceFlow id="Flow_0jt4w2l" sourceRef="Activity_0bdj80v" targetRef="Event_1ycuwvr" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_1mp8gl4">
+      <bpmn:incoming>Flow_08sky69</bpmn:incoming>
+      <bpmn:outgoing>Flow_1m7xqze</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_1qzbs89">
+        <bpmn:outgoing>Flow_0j5kgqx</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_0a4qim0">
+        <bpmn:incoming>Flow_0k3gwcq</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:callActivity id="Activity_0eogk66" name="Get order refund lines" calledElement="callworker">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in sourceExpression="${&#39;get-order-refund-lines&#39;}" target="name" />
+          <camunda:in sourceExpression="${refundService.getRefundOrderLines(commercialOrderId, promiseOrder.identifier, &#34;CANCELLATION&#34;, true, null)}" target="message" />
+          <camunda:out source="refundLines" target="linesToRefund" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0j5kgqx</bpmn:incoming>
+        <bpmn:outgoing>Flow_09cx9lb</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:callActivity id="Activity_1s1jwm2" name="Refund order lines" calledElement="order-refund">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in source="linesToRefund" target="linesToRefund" />
+          <camunda:in sourceExpression="${null}" target="logisticalOrderId" />
+          <camunda:in sourceExpression="${&#34;CANCELLATION&#34;}" target="refundType" />
+          <camunda:in source="origin" target="origin" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_09cx9lb</bpmn:incoming>
+        <bpmn:outgoing>Flow_0k3gwcq</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_09cx9lb" sourceRef="Activity_0eogk66" targetRef="Activity_1s1jwm2" />
+      <bpmn:sequenceFlow id="Flow_0j5kgqx" sourceRef="Event_1qzbs89" targetRef="Activity_0eogk66" />
+      <bpmn:sequenceFlow id="Flow_0k3gwcq" sourceRef="Activity_1s1jwm2" targetRef="Event_0a4qim0" />
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="Gateway_1sxswnh" default="Flow_0dw28ao">
+      <bpmn:incoming>Flow_0m49mqu</bpmn:incoming>
+      <bpmn:outgoing>Flow_1p6exd4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0dw28ao</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="Activity_1ynpu2x">
+      <bpmn:incoming>Flow_0l6ucwf</bpmn:incoming>
+      <bpmn:outgoing>Flow_0m49mqu</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_06if2ev">
+        <bpmn:outgoing>Flow_1scrt3l</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="Flow_1scrt3l" sourceRef="Event_06if2ev" targetRef="Activity_0eb5azi" />
+      <bpmn:endEvent id="Event_13vx7oc">
+        <bpmn:incoming>Flow_0wlfo2n</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sendTask id="Activity_0eb5azi" name="Send cancellation email" camunda:expression="${emailService.triggerSendEMailEvent(commercialOrderId, promiseOrder.identifier, &#34;CANCELATION&#34;, true, true)}">
+        <bpmn:incoming>Flow_1scrt3l</bpmn:incoming>
+        <bpmn:outgoing>Flow_0wlfo2n</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:sequenceFlow id="Flow_0wlfo2n" sourceRef="Activity_0eb5azi" targetRef="Event_13vx7oc" />
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="Gateway_1ao95pn">
+      <bpmn:incoming>Flow_1vrzsj3</bpmn:incoming>
+      <bpmn:incoming>Flow_1p3wiqm</bpmn:incoming>
+      <bpmn:outgoing>Flow_066nzjy</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_1874xd6" default="Flow_1ueqnty">
+      <bpmn:incoming>Flow_11df9eg</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ueqnty</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1p3wiqm</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:boundaryEvent id="Event_1jxq5d3" attachedToRef="Activity_0ldua72">
+      <bpmn:outgoing>Flow_0rsgjl0</bpmn:outgoing>
+      <bpmn:escalationEventDefinition id="EscalationEventDefinition_050tagt" escalationRef="Escalation_0c51zxh" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="Flow_0l657q3" sourceRef="Event_1av6f8t" targetRef="Gateway_1f4jm8w" />
+    <bpmn:sequenceFlow id="Flow_08600gm" name="Authorized" sourceRef="Gateway_1f4jm8w" targetRef="Activity_0kohpkj">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentService.isAuthorizationOK(authorizationResult)}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1vrzsj3" name="Not Authorized" sourceRef="Gateway_1f4jm8w" targetRef="Gateway_1ao95pn">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentService.isAuthorizationRefused(authorizationResult) || paymentService.isAuthorizationCancelled(authorizationResult)}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0so3akc" sourceRef="StartEvent_1" targetRef="Gateway_0dyqvgr" />
+    <bpmn:sequenceFlow id="Flow_0217x7e" sourceRef="Gateway_0dyqvgr" targetRef="Event_197p4oo" />
+    <bpmn:sequenceFlow id="Flow_119z76l" sourceRef="Gateway_0dyqvgr" targetRef="Activity_180o5pq" />
+    <bpmn:sequenceFlow id="Flow_0ml5elz" sourceRef="Activity_180o5pq" targetRef="Gateway_1k2p4am" />
+    <bpmn:sequenceFlow id="Flow_1rt1tc4" name="Authorization Refused&#10;( unexpected error )" sourceRef="Gateway_1k2p4am" targetRef="Gateway_1yomesf">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentService.isAuthorizationRefused(authorizationState)}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_056ktry" name="Authorization Pending" sourceRef="Gateway_1k2p4am" targetRef="Event_1av6f8t">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentService.isAuthorizationPending(authorizationState)}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0f848ae" name="Authorization Ok" sourceRef="Gateway_1k2p4am" targetRef="Activity_0kohpkj">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentService.isAuthorizationOK(authorizationState)}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0k18wmk" sourceRef="Event_197p4oo" targetRef="Event_0z3cknb" />
+    <bpmn:sequenceFlow id="Flow_1gqflg2" sourceRef="Gateway_1uwokiw" targetRef="Gateway_1uaie6e">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!paymentService.hasOrdersAcceptedByEvolutel(ordersAcceptedByEvolutel)}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_00gbkmt" name="has evolutel invoices generated" sourceRef="Gateway_1uwokiw" targetRef="Activity_0y5dth4" />
+    <bpmn:sequenceFlow id="Flow_10ib6y8" sourceRef="Activity_0y5dth4" targetRef="Gateway_1jzzmdf" />
+    <bpmn:sequenceFlow id="Flow_102cj1j" sourceRef="Gateway_0ojqton" targetRef="Gateway_1yomesf" />
+    <bpmn:sequenceFlow id="Flow_1m7xy2u" name="capture failed" sourceRef="Gateway_0b749w0" targetRef="Gateway_1yomesf">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentCaptureResult == "REFUSED"}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0uhij6g" sourceRef="Gateway_1yomesf" targetRef="Gateway_0zj37i0" />
+    <bpmn:sequenceFlow id="Flow_066nzjy" sourceRef="Gateway_1ao95pn" targetRef="Gateway_0ojqton" />
+    <bpmn:sequenceFlow id="Flow_0rsgjl0" name="Capture error" sourceRef="Event_1jxq5d3" targetRef="Gateway_0ojqton">
+      <bpmn:extensionElements>
+        <camunda:executionListener expression="${execution.setVariable(&#34;captureError&#34;,true)}" event="take" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1ueqnty" sourceRef="Gateway_1874xd6" targetRef="Activity_0ldua72" />
+    <bpmn:sequenceFlow id="Flow_05t429u" sourceRef="Activity_0ldua72" targetRef="Gateway_0b749w0" />
+    <bpmn:sequenceFlow id="Flow_0tzg68d" name="Cancelation asked" sourceRef="Gateway_1lly75f" targetRef="Gateway_0zj37i0">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${orderToCancel}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_169wvsh" sourceRef="Gateway_0zj37i0" targetRef="Gateway_1cyg6cg" />
+    <bpmn:sequenceFlow id="Flow_1188c0c" sourceRef="Activity_0r38zn6" targetRef="Gateway_1lly75f" />
+    <bpmn:sequenceFlow id="Flow_0t70ofs" sourceRef="Gateway_1lly75f" targetRef="Event_07ae14i" />
+    <bpmn:sequenceFlow id="Flow_1883bkv" name="Payment error" sourceRef="Gateway_1cyg6cg" targetRef="Activity_15g3vp6">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentCaptureResult == "REFUSED" || captureError == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0k9yn08" sourceRef="Gateway_1cyg6cg" targetRef="Gateway_19kusr1" />
+    <bpmn:sequenceFlow id="Flow_1bpfbtw" sourceRef="Activity_15g3vp6" targetRef="Gateway_19kusr1" />
+    <bpmn:sequenceFlow id="Flow_1wlmdel" sourceRef="Gateway_19kusr1" targetRef="Activity_0m54dy7" />
+    <bpmn:sequenceFlow id="Flow_0rw48z0" sourceRef="Gateway_0b749w0" targetRef="Activity_0r38zn6" />
+    <bpmn:sequenceFlow id="Flow_0l6ucwf" sourceRef="Activity_0m54dy7" targetRef="Activity_1ynpu2x" />
+    <bpmn:sequenceFlow id="Flow_0x9r4dk" sourceRef="Gateway_0fup5x7" targetRef="Activity_15hjttr" />
+    <bpmn:sequenceFlow id="Flow_18eg93o" sourceRef="Activity_15hjttr" targetRef="Gateway_0qsgcpl" />
+    <bpmn:sequenceFlow id="Flow_08sky69" sourceRef="Gateway_0fup5x7" targetRef="Activity_1mp8gl4" />
+    <bpmn:sequenceFlow id="Flow_1m7xqze" sourceRef="Activity_1mp8gl4" targetRef="Gateway_0qsgcpl" />
+    <bpmn:sequenceFlow id="Flow_0m49mqu" sourceRef="Activity_1ynpu2x" targetRef="Gateway_1sxswnh" />
+    <bpmn:sequenceFlow id="Flow_1p6exd4" name="Capture ok" sourceRef="Gateway_1sxswnh" targetRef="Gateway_0fup5x7">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentCaptureResult == "AUTHORISED"}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1b69b0f" sourceRef="Activity_0kohpkj" targetRef="Activity_0kp0r25" />
+    <bpmn:sequenceFlow id="Flow_1p3wiqm" name="cancel notification received" sourceRef="Gateway_1874xd6" targetRef="Gateway_1ao95pn">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${orderToCancel}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11df9eg" sourceRef="Activity_0kp0r25" targetRef="Gateway_1874xd6" />
+    <bpmn:exclusiveGateway id="Gateway_1uwokiw" default="Flow_00gbkmt">
+      <bpmn:incoming>Flow_0dw28ao</bpmn:incoming>
+      <bpmn:outgoing>Flow_1gqflg2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_00gbkmt</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="Gateway_0fup5x7">
+      <bpmn:incoming>Flow_1p6exd4</bpmn:incoming>
+      <bpmn:outgoing>Flow_08sky69</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0x9r4dk</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_13vvvtg" sourceRef="Gateway_0qsgcpl" targetRef="Gateway_13kpk06" />
+    <bpmn:endEvent id="Event_0hwc3f8" name="cancel">
+      <bpmn:incoming>Flow_1ixu6gg</bpmn:incoming>
+      <bpmn:escalationEventDefinition id="EscalationEventDefinition_0oyvdds" escalationRef="Escalation_1gjxb5y" />
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_13kpk06">
+      <bpmn:incoming>Flow_13vvvtg</bpmn:incoming>
+      <bpmn:incoming>Flow_0l0m6la</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ixu6gg</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1ixu6gg" sourceRef="Gateway_13kpk06" targetRef="Event_0hwc3f8" />
+    <bpmn:sequenceFlow id="Flow_0l0m6la" sourceRef="Gateway_1jzzmdf" targetRef="Gateway_13kpk06" />
+    <bpmn:callActivity id="Activity_0kohpkj" name="Compute capture amount" calledElement="callworker">
+      <bpmn:extensionElements>
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+        <camunda:in sourceExpression="${&#34;compute-commercial-order-price&#34;}" target="name" />
+        <camunda:in sourceExpression="${orderService.sendCommercialOrderMessage(commercialOrderId)}" target="message" />
+        <camunda:out source="amountToCapture" target="amountToCapture" />
+        <camunda:out source="amountByPromiseId" target="amountByPromiseId" />
+        <camunda:out source="shippingAmountByPromiseId" target="shippingAmountByPromiseId" />
+        <camunda:out sourceExpression="${null}" target="amountUsedInBurnTelByPromiseId" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0f848ae</bpmn:incoming>
+      <bpmn:incoming>Flow_08600gm</bpmn:incoming>
+      <bpmn:outgoing>Flow_1b69b0f</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:subProcess id="Activity_0kp0r25">
+      <bpmn:incoming>Flow_1b69b0f</bpmn:incoming>
+      <bpmn:outgoing>Flow_11df9eg</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_1bf2hrj" camunda:asyncBefore="true">
+        <bpmn:outgoing>Flow_017d6eg</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:callActivity id="Activity_0kuy17z" name="Generate invoices by promise" calledElement="evolutel-generate-invoice">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in source="null" target="logisticalId" />
+          <camunda:out source="invoiceSource" target="invoiceSource" />
+          <camunda:in sourceExpression="${&#34;PURCHASE_RECEIPT_ON_PROMISE&#34;}" target="paymentReceiptType" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1wykq0p</bpmn:incoming>
+        <bpmn:outgoing>Flow_0u44wei</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:endEvent id="Event_1pal8fx" camunda:asyncAfter="true">
+        <bpmn:incoming>Flow_04r89xl</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:endEvent id="Event_0tzj3dl" camunda:asyncAfter="true">
+        <bpmn:incoming>Flow_1qvz4aj</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:boundaryEvent id="Event_14fz82g" attachedToRef="Activity_0kuy17z">
+        <bpmn:outgoing>Flow_1u154um</bpmn:outgoing>
+        <bpmn:escalationEventDefinition id="EscalationEventDefinition_1a7ticj" />
+      </bpmn:boundaryEvent>
+      <bpmn:sequenceFlow id="Flow_017d6eg" sourceRef="Event_1bf2hrj" targetRef="Gateway_1gl7ieu" />
+      <bpmn:sequenceFlow id="Flow_0u44wei" sourceRef="Activity_0kuy17z" targetRef="Activity_0odfh87" />
+      <bpmn:sequenceFlow id="Flow_1u154um" name="if evolutel refused order" sourceRef="Event_14fz82g" targetRef="Activity_012amug" />
+      <bpmn:serviceTask id="Activity_012amug" name="orders to cancel" camunda:expression="${true}" camunda:resultVariable="orderToCancel">
+        <bpmn:incoming>Flow_1u154um</bpmn:incoming>
+        <bpmn:outgoing>Flow_1qvz4aj</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="Flow_1qvz4aj" sourceRef="Activity_012amug" targetRef="Event_0tzj3dl" />
+      <bpmn:serviceTask id="Activity_0odfh87" name="Add promise to success Invoice list" camunda:expression="${paymentService.addPromiseIdToPromiseIdAcceptedList(ordersAcceptedByEvolutel, promiseOrder.identifier, invoiceSource)}" camunda:resultVariable="ordersAcceptedByEvolutel">
+        <bpmn:incoming>Flow_0u44wei</bpmn:incoming>
+        <bpmn:outgoing>Flow_04r89xl</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="Flow_04r89xl" sourceRef="Activity_0odfh87" targetRef="Event_1pal8fx" />
+      <bpmn:callActivity id="Activity_0a1zkxd" name="Use Burn Tel" camunda:asyncAfter="true" calledElement="use-burn-tel-on-promise">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in sourceExpression="${orderService.getCamundaSystemOrigin()}" target="origin" />
+          <camunda:in sourceExpression="${null}" target="logisticalOrderId" />
+          <camunda:in sourceExpression="${paymentService.getByPromiseId(amountByPromiseId, promiseOrder.identifier)}" target="amountToCapture" />
+          <camunda:out source="amountUsedInBurnTel" target="amountUsedInBurnTel" />
+          <camunda:out source="newAmountToCapture" target="newAmountToCapture" />
+          <camunda:out source="accountNumber" target="accountNumber" />
+          <camunda:out source="fidCardNumber" target="fidCardNumber" />
+          <camunda:out source="userIpAddress" target="userIpAddress" />
+          <camunda:out source="paymentCaptureDate" target="paymentCaptureDate" />
+          <camunda:in sourceExpression="${paymentService.getByPromiseId(shippingAmountByPromiseId, promiseOrder.identifier)}" target="shippingAmount" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1gfcn6g</bpmn:incoming>
+        <bpmn:outgoing>Flow_0ui8t3p</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_0ui8t3p" sourceRef="Activity_0a1zkxd" targetRef="Activity_068e8u5" />
+      <bpmn:exclusiveGateway id="Gateway_1gl7ieu" default="Flow_1vgjvcy">
+        <bpmn:incoming>Flow_017d6eg</bpmn:incoming>
+        <bpmn:outgoing>Flow_1gfcn6g</bpmn:outgoing>
+        <bpmn:outgoing>Flow_1vgjvcy</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:sequenceFlow id="Flow_1gfcn6g" sourceRef="Gateway_1gl7ieu" targetRef="Activity_0a1zkxd">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${execution.getVariable("hasBurnTel") &amp;&amp;  hasBurnTel}</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:exclusiveGateway id="Gateway_1oeuuh9" camunda:asyncBefore="true">
+        <bpmn:incoming>Flow_1vgjvcy</bpmn:incoming>
+        <bpmn:incoming>Flow_0uaz4mg</bpmn:incoming>
+        <bpmn:outgoing>Flow_1wykq0p</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:sequenceFlow id="Flow_1wykq0p" sourceRef="Gateway_1oeuuh9" targetRef="Activity_0kuy17z" />
+      <bpmn:sequenceFlow id="Flow_1vgjvcy" name="if doesn&#39;t have burn tel" sourceRef="Gateway_1gl7ieu" targetRef="Gateway_1oeuuh9" />
+      <bpmn:serviceTask id="Activity_068e8u5" name="Update amountByPromiseId" camunda:expression="${paymentService.updateAmountByPromiseId(amountByPromiseId, promiseOrder.identifier, newAmountToCapture)}" camunda:resultVariable="amountByPromiseId">
+        <bpmn:incoming>Flow_0ui8t3p</bpmn:incoming>
+        <bpmn:outgoing>Flow_1cn0p8j</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="Flow_1cn0p8j" sourceRef="Activity_068e8u5" targetRef="Activity_0zrw4vk" />
+      <bpmn:serviceTask id="Activity_0zrw4vk" name="Update amountUsedInBurnTelByPromiseId" camunda:expression="${paymentService.updateAmountByPromiseId(amountUsedInBurnTelByPromiseId, promiseOrder.identifier, amountUsedInBurnTel)}" camunda:resultVariable="amountUsedInBurnTelByPromiseId">
+        <bpmn:incoming>Flow_1cn0p8j</bpmn:incoming>
+        <bpmn:outgoing>Flow_0uaz4mg</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="Flow_0uaz4mg" sourceRef="Activity_0zrw4vk" targetRef="Gateway_1oeuuh9" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="Flow_0u7na7r" sourceRef="Gateway_1uaie6e" targetRef="Gateway_0uyjtsu" />
+    <bpmn:sequenceFlow id="Flow_13xlt81" sourceRef="Gateway_0uyjtsu" targetRef="Gateway_1jzzmdf" />
+    <bpmn:sequenceFlow id="Flow_1t3wg13" sourceRef="Activity_0p9a3ql" targetRef="Gateway_0uyjtsu" />
+    <bpmn:sequenceFlow id="Flow_0dw28ao" sourceRef="Gateway_1sxswnh" targetRef="Gateway_1uwokiw" />
+    <bpmn:parallelGateway id="Gateway_0qsgcpl" camunda:asyncBefore="true">
+      <bpmn:incoming>Flow_18eg93o</bpmn:incoming>
+      <bpmn:incoming>Flow_1m7xqze</bpmn:incoming>
+      <bpmn:outgoing>Flow_13vvvtg</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Gateway_1jzzmdf">
+      <bpmn:incoming>Flow_10ib6y8</bpmn:incoming>
+      <bpmn:incoming>Flow_13xlt81</bpmn:incoming>
+      <bpmn:outgoing>Flow_0l0m6la</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="Activity_0y5dth4">
+      <bpmn:incoming>Flow_00gbkmt</bpmn:incoming>
+      <bpmn:outgoing>Flow_10ib6y8</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:asyncAfter="true" camunda:collection="${paymentService.getPromiseIdWithInvoiceSourceDifferentFrom(ordersAcceptedByEvolutel, &#34;SUE&#34;)}" camunda:elementVariable="promiseOrderId" />
+      <bpmn:endEvent id="Event_1jp2ixs">
+        <bpmn:incoming>Flow_1ud3oal</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:startEvent id="Event_1tm0xyq">
+        <bpmn:outgoing>Flow_00dyv8g</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:callActivity id="Activity_019icyq" name="Generate credit note by promise" calledElement="evolutel-generate-credit-note">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="promiseOrderId" target="promiseOrderId" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in source="null" target="logisticalId" />
+          <camunda:in sourceExpression="${&#34;REFUND_REQUEST&#34;}" target="invoiceType" />
+          <camunda:in source="null" target="parentProcessInstanceId" />
+          <camunda:in sourceExpression="${&#34;REFUND_RECEIPT_ON_PROMISE_WITHOUT_CAPTURE&#34;}" target="paymentReceiptType" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_00dyv8g</bpmn:incoming>
+        <bpmn:outgoing>Flow_1ud3oal</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_00dyv8g" sourceRef="Event_1tm0xyq" targetRef="Activity_019icyq" />
+      <bpmn:sequenceFlow id="Flow_1ud3oal" sourceRef="Activity_019icyq" targetRef="Event_1jp2ixs" />
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="Gateway_1uaie6e" default="Flow_0u7na7r">
+      <bpmn:incoming>Flow_1gqflg2</bpmn:incoming>
+      <bpmn:outgoing>Flow_0u7na7r</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0b9dc0p</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_0uyjtsu">
+      <bpmn:incoming>Flow_0u7na7r</bpmn:incoming>
+      <bpmn:incoming>Flow_1t3wg13</bpmn:incoming>
+      <bpmn:outgoing>Flow_13xlt81</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0odacy8" sourceRef="Activity_08u02ck" targetRef="Activity_0dp0k1l" />
+    <bpmn:sequenceFlow id="Flow_0929zvc" sourceRef="Activity_0dp0k1l" targetRef="Activity_0p9a3ql" />
+    <bpmn:sequenceFlow id="Flow_0b9dc0p" name="has burn tel" sourceRef="Gateway_1uaie6e" targetRef="Activity_08u02ck">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${execution.getVariable("hasBurnTel") &amp;&amp;  hasBurnTel}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:subProcess id="Activity_0dp0k1l">
+      <bpmn:incoming>Flow_0odacy8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0929zvc</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" camunda:collection="promiseOrders" camunda:elementVariable="promiseOrder" />
+      <bpmn:startEvent id="Event_01brmiq" camunda:asyncBefore="true">
+        <bpmn:outgoing>Flow_0mb5yp6</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_0fnan63" camunda:asyncAfter="true">
+        <bpmn:incoming>Flow_1oc4yxu</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:callActivity id="Activity_1lwizlj" name="Use Burn Tel" camunda:asyncAfter="true" calledElement="use-burn-tel-on-promise">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in source="commercialOrderId" target="commercialOrderId" />
+          <camunda:in sourceExpression="${promiseOrder.identifier}" target="promiseOrderId" />
+          <camunda:in sourceExpression="${orderService.getCamundaSystemOrigin()}" target="origin" />
+          <camunda:in sourceExpression="${null}" target="logisticalOrderId" />
+          <camunda:in sourceExpression="${paymentService.getByPromiseId(amountByPromiseId, promiseOrder.identifier)}" target="amountToCapture" />
+          <camunda:out source="amountUsedInBurnTel" target="amountUsedInBurnTel" />
+          <camunda:out source="newAmountToCapture" target="newAmountToCapture" />
+          <camunda:out source="accountNumber" target="accountNumber" />
+          <camunda:out source="fidCardNumber" target="fidCardNumber" />
+          <camunda:out source="userIpAddress" target="userIpAddress" />
+          <camunda:out source="paymentCaptureDate" target="paymentCaptureDate" />
+          <camunda:in sourceExpression="${paymentService.getByPromiseId(shippingAmountByPromiseId, promiseOrder.identifier)}" target="shippingAmount" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0mb5yp6</bpmn:incoming>
+        <bpmn:outgoing>Flow_1oc4yxu</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_0mb5yp6" sourceRef="Event_01brmiq" targetRef="Activity_1lwizlj" />
+      <bpmn:sequenceFlow id="Flow_1oc4yxu" sourceRef="Activity_1lwizlj" targetRef="Event_0fnan63" />
+    </bpmn:subProcess>
+    <bpmn:callActivity id="Activity_08u02ck" name="Compute capture amount" calledElement="callworker">
+      <bpmn:extensionElements>
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+        <camunda:in sourceExpression="${&#34;compute-commercial-order-price&#34;}" target="name" />
+        <camunda:in sourceExpression="${orderService.sendCommercialOrderMessage(commercialOrderId)}" target="message" />
+        <camunda:out source="amountToCapture" target="amountToCapture" />
+        <camunda:out source="amountByPromiseId" target="amountByPromiseId" />
+        <camunda:out source="shippingAmountByPromiseId" target="shippingAmountByPromiseId" />
+        <camunda:out sourceExpression="${null}" target="amountUsedInBurnTelByPromiseId" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0b9dc0p</bpmn:incoming>
+      <bpmn:outgoing>Flow_0odacy8</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Activity_0p9a3ql" name="Cancel burn Tel" calledElement="cancel-burn-tel">
+      <bpmn:extensionElements>
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+        <camunda:in source="commercialOrderId" target="commercialOrderId" />
+        <camunda:in sourceExpression="${orderService.getCamundaSystemOrigin()}" target="origin" />
+        <camunda:in source="userIpAddress" target="userIpAddress" />
+        <camunda:in source="accountNumber" target="accountNumber" />
+        <camunda:in source="fidCardNumber" target="fidCardNumber" />
+        <camunda:in sourceExpression="${&#34;Payment failure&#34;}" target="reason" />
+        <camunda:in source="amountUsedInBurnTelByPromiseId" target="amountUsedInBurnTelByPromiseId" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0929zvc</bpmn:incoming>
+      <bpmn:outgoing>Flow_1t3wg13</bpmn:outgoing>
+    </bpmn:callActivity>
+  </bpmn:process>
+  <bpmn:message id="Message_0qky57c" name="on-nxcb-authorization-result" />
+  <bpmn:escalation id="Escalation_0c51zxh" name="auth_failed" escalationCode="auth_failed" />
+  <bpmn:escalation id="Escalation_1gjxb5y" name="cancel" escalationCode="cancel" />
+  <bpmn:message id="Message_0cds4aw" name="on-nxcb-cancel-request-wait-for-authorization" />
+  <bpmn:message id="Message_1gr0vkx" />
+  <bpmn:message id="Message_0dclunk" name="on-nxcb-global-cancel-request" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_17ghcib">
+      <bpmndi:BPMNShape id="Participant_137qb5u_di" bpmnElement="Participant_137qb5u" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="6980" height="1880" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1et07s7_di" bpmnElement="Lane_1et07s7" isHorizontal="true">
+        <dc:Bounds x="190" y="1540" width="6950" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0oqhyv5_di" bpmnElement="Lane_0oqhyv5" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="6950" height="1220" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_03e862p_di" bpmnElement="Lane_03e862p" isHorizontal="true">
+        <dc:Bounds x="190" y="1300" width="6950" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1f4jm8w_di" bpmnElement="Gateway_1f4jm8w" isMarkerVisible="true">
+        <dc:Bounds x="1205" y="1395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_00nwzbo_di" bpmnElement="Gateway_0dyqvgr">
+        <dc:Bounds x="315" y="1395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1k2p4am_di" bpmnElement="Gateway_1k2p4am" isMarkerVisible="true">
+        <dc:Bounds x="895" y="1395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0z3cknb_di" bpmnElement="Event_0z3cknb">
+        <dc:Bounds x="1082" y="702" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_13ed0k3_di" bpmnElement="Event_197p4oo">
+        <dc:Bounds x="622" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="595" y="745" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="249" y="1402" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1av6f8t_di" bpmnElement="Event_1av6f8t">
+        <dc:Bounds x="1062" y="1402" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="1445" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1oqiuvz_di" bpmnElement="Gateway_1uaie6e" isMarkerVisible="true">
+        <dc:Bounds x="5475" y="475" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1d7s14a_di" bpmnElement="Gateway_0uyjtsu" isMarkerVisible="true">
+        <dc:Bounds x="6200" y="475" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1n2sn2k" bpmnElement="Activity_08u02ck">
+        <dc:Bounds x="5550" y="305" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_178ritn" bpmnElement="Activity_0p9a3ql">
+        <dc:Bounds x="6090" y="310" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_180o5pq_di" bpmnElement="Activity_180o5pq" isExpanded="true">
+        <dc:Bounds x="410" y="1328" width="350" height="183" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1x4sv4c_di" bpmnElement="Event_1x4sv4c">
+        <dc:Bounds x="432" y="1398" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0430fz0_di" bpmnElement="Activity_0430fz0">
+        <dc:Bounds x="530" y="1376" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ml7pfn_di" bpmnElement="Event_1ml7pfn">
+        <dc:Bounds x="672" y="1398" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0peplpv_di" bpmnElement="Flow_0peplpv">
+        <di:waypoint x="468" y="1416" />
+        <di:waypoint x="530" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xj296z_di" bpmnElement="Flow_0xj296z">
+        <di:waypoint x="630" y="1416" />
+        <di:waypoint x="672" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Gateway_1yomesf_di" bpmnElement="Gateway_1yomesf" isMarkerVisible="true">
+        <dc:Bounds x="2985" y="1035" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0ojqton_di" bpmnElement="Gateway_0ojqton" isMarkerVisible="true">
+        <dc:Bounds x="2827" y="1185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ldua72_di" bpmnElement="Activity_0ldua72">
+        <dc:Bounds x="2801" y="1710" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0zj37i0_di" bpmnElement="Gateway_0zj37i0" isMarkerVisible="true">
+        <dc:Bounds x="3485" y="1195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1lly75f_di" bpmnElement="Gateway_1lly75f" isMarkerVisible="true">
+        <dc:Bounds x="3485" y="1725" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1cyg6cg_di" bpmnElement="Gateway_1cyg6cg" isMarkerVisible="true">
+        <dc:Bounds x="3615" y="1195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_19kusr1_di" bpmnElement="Gateway_19kusr1" isMarkerVisible="true">
+        <dc:Bounds x="4235" y="1195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_10jsmml_di" bpmnElement="Event_07ae14i">
+        <dc:Bounds x="3822" y="1732" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0b749w0_di" bpmnElement="Gateway_0b749w0" isMarkerVisible="true">
+        <dc:Bounds x="2985" y="1725" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_15g3vp6_di" bpmnElement="Activity_15g3vp6" isExpanded="true">
+        <dc:Bounds x="3750" y="1010" width="390" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1o5ssen_di" bpmnElement="Event_1o5ssen">
+        <dc:Bounds x="3790" y="1072" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1sk37pe_di" bpmnElement="Activity_1sk37pe" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="3900" y="1050" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1nt6vhw_di" bpmnElement="Event_1nt6vhw">
+        <dc:Bounds x="4062" y="1072" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_064byse_di" bpmnElement="Flow_064byse">
+        <di:waypoint x="3826" y="1090" />
+        <di:waypoint x="3900" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09x4hvs_di" bpmnElement="Flow_09x4hvs">
+        <di:waypoint x="4000" y="1090" />
+        <di:waypoint x="4062" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_0m54dy7_di" bpmnElement="Activity_0m54dy7" isExpanded="true">
+        <dc:Bounds x="4420" y="830" width="310" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1xztw93_di" bpmnElement="Event_1xztw93">
+        <dc:Bounds x="4442" y="912" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_01mdf7e_di" bpmnElement="Event_01mdf7e">
+        <dc:Bounds x="4672" y="912" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0m6uf8j_di" bpmnElement="Activity_0m6uf8j" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="4520" y="890" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_12gf79d_di" bpmnElement="Flow_12gf79d">
+        <di:waypoint x="4478" y="930" />
+        <di:waypoint x="4520" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17luejm_di" bpmnElement="Flow_17luejm">
+        <di:waypoint x="4620" y="930" />
+        <di:waypoint x="4672" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_0r38zn6_di" bpmnElement="Activity_0r38zn6" isExpanded="true">
+        <dc:Bounds x="3080" y="1660" width="350" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_14d8cew_di" bpmnElement="Event_14d8cew">
+        <dc:Bounds x="3120" y="1722" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1qpi149_di" bpmnElement="Activity_1qpi149" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="3202" y="1700" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0jgnx7j_di" bpmnElement="Event_0jgnx7j">
+        <dc:Bounds x="3354" y="1722" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_10oyikz_di" bpmnElement="Flow_10oyikz">
+        <di:waypoint x="3156" y="1740" />
+        <di:waypoint x="3202" y="1740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1mcxmvz_di" bpmnElement="Flow_1mcxmvz">
+        <di:waypoint x="3302" y="1740" />
+        <di:waypoint x="3354" y="1740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_15hjttr_di" bpmnElement="Activity_15hjttr" isExpanded="true">
+        <dc:Bounds x="5520" y="1060" width="730" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0yu2fqy_di" bpmnElement="Event_0yu2fqy">
+        <dc:Bounds x="5542" y="1142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ycuwvr_di" bpmnElement="Event_1ycuwvr">
+        <dc:Bounds x="6192" y="1142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fbvsdl_di" bpmnElement="Activity_0fbvsdl">
+        <dc:Bounds x="5620" y="1120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0p8b6bk_di" bpmnElement="Activity_0p8b6bk">
+        <dc:Bounds x="5770" y="1120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0dnevn9_di" bpmnElement="Activity_0dnevn9">
+        <dc:Bounds x="5910" y="1120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0bdj80v_di" bpmnElement="Activity_0bdj80v">
+        <dc:Bounds x="6050" y="1120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1mg8lvv_di" bpmnElement="Flow_1mg8lvv">
+        <di:waypoint x="5578" y="1160" />
+        <di:waypoint x="5620" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1tktyo4_di" bpmnElement="Flow_1tktyo4">
+        <di:waypoint x="5720" y="1160" />
+        <di:waypoint x="5770" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0syo8z2_di" bpmnElement="Flow_0syo8z2">
+        <di:waypoint x="5870" y="1160" />
+        <di:waypoint x="5910" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pi1e3i_di" bpmnElement="Flow_0pi1e3i">
+        <di:waypoint x="6010" y="1160" />
+        <di:waypoint x="6050" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jt4w2l_di" bpmnElement="Flow_0jt4w2l">
+        <di:waypoint x="6150" y="1160" />
+        <di:waypoint x="6192" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_1mp8gl4_di" bpmnElement="Activity_1mp8gl4" isExpanded="true">
+        <dc:Bounds x="5650" y="840" width="450" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1qzbs89_di" bpmnElement="Event_1qzbs89">
+        <dc:Bounds x="5672" y="922" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0a4qim0_di" bpmnElement="Event_0a4qim0">
+        <dc:Bounds x="6032" y="922" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0eogk66_di" bpmnElement="Activity_0eogk66">
+        <dc:Bounds x="5750" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1s1jwm2_di" bpmnElement="Activity_1s1jwm2">
+        <dc:Bounds x="5890" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_09cx9lb_di" bpmnElement="Flow_09cx9lb">
+        <di:waypoint x="5850" y="940" />
+        <di:waypoint x="5890" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0j5kgqx_di" bpmnElement="Flow_0j5kgqx">
+        <di:waypoint x="5708" y="940" />
+        <di:waypoint x="5750" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0k3gwcq_di" bpmnElement="Flow_0k3gwcq">
+        <di:waypoint x="5990" y="940" />
+        <di:waypoint x="6032" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Gateway_1sxswnh_di" bpmnElement="Gateway_1sxswnh" isMarkerVisible="true">
+        <dc:Bounds x="5235" y="905" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ynpu2x_di" bpmnElement="Activity_1ynpu2x" isExpanded="true">
+        <dc:Bounds x="4850" y="830" width="270" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_06if2ev_di" bpmnElement="Event_06if2ev">
+        <dc:Bounds x="4872" y="912" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_13vx7oc_di" bpmnElement="Event_13vx7oc">
+        <dc:Bounds x="5062" y="912" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0eb5azi_di" bpmnElement="Activity_0eb5azi">
+        <dc:Bounds x="4940" y="890" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1scrt3l_di" bpmnElement="Flow_1scrt3l">
+        <di:waypoint x="4908" y="930" />
+        <di:waypoint x="4940" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wlfo2n_di" bpmnElement="Flow_0wlfo2n">
+        <di:waypoint x="5040" y="930" />
+        <di:waypoint x="5062" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Gateway_1ao95pn_di" bpmnElement="Gateway_1ao95pn" isMarkerVisible="true">
+        <dc:Bounds x="2635" y="1185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1874xd6_di" bpmnElement="Gateway_1874xd6" isMarkerVisible="true">
+        <dc:Bounds x="2635" y="1725" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1uwokiw_di" bpmnElement="Gateway_1uwokiw" isMarkerVisible="true">
+        <dc:Bounds x="5425" y="675" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_11o1vjb_di" bpmnElement="Gateway_0fup5x7">
+        <dc:Bounds x="5425" y="905" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1fkxy0f" bpmnElement="Event_0hwc3f8">
+        <dc:Bounds x="6602" y="922" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6604" y="968" width="32" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_13kpk06_di" bpmnElement="Gateway_13kpk06" isMarkerVisible="true">
+        <dc:Bounds x="6385" y="915" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1aql9yn" bpmnElement="Activity_0kohpkj">
+        <dc:Bounds x="1310" y="1710" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0kp0r25_di" bpmnElement="Activity_0kp0r25" isExpanded="true">
+        <dc:Bounds x="1450" y="1585" width="1150" height="299" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1bf2hrj_di" bpmnElement="Event_1bf2hrj">
+        <dc:Bounds x="1492" y="1655" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0kuy17z_di" bpmnElement="Activity_0kuy17z">
+        <dc:Bounds x="2220" y="1633" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1pal8fx_di" bpmnElement="Event_1pal8fx">
+        <dc:Bounds x="2532" y="1655" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0tzj3dl_di" bpmnElement="Event_0tzj3dl">
+        <dc:Bounds x="2532" y="1776" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_012amug_di" bpmnElement="Activity_012amug">
+        <dc:Bounds x="2390" y="1754" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0odfh87_di" bpmnElement="Activity_0odfh87">
+        <dc:Bounds x="2390" y="1633" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1mc8c0x" bpmnElement="Activity_0a1zkxd">
+        <dc:Bounds x="1650" y="1633" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1gl7ieu_di" bpmnElement="Gateway_1gl7ieu" isMarkerVisible="true">
+        <dc:Bounds x="1565" y="1648" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1oeuuh9_di" bpmnElement="Gateway_1oeuuh9" isMarkerVisible="true">
+        <dc:Bounds x="2125" y="1648" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1iuxrbf" bpmnElement="Activity_068e8u5">
+        <dc:Bounds x="1810" y="1633" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1cdxqd8" bpmnElement="Activity_0zrw4vk">
+        <dc:Bounds x="1970" y="1633" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_14fz82g_di" bpmnElement="Event_14fz82g">
+        <dc:Bounds x="2277" y="1695" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_017d6eg_di" bpmnElement="Flow_017d6eg">
+        <di:waypoint x="1528" y="1673" />
+        <di:waypoint x="1565" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0u44wei_di" bpmnElement="Flow_0u44wei">
+        <di:waypoint x="2320" y="1673" />
+        <di:waypoint x="2390" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1u154um_di" bpmnElement="Flow_1u154um">
+        <di:waypoint x="2295" y="1731" />
+        <di:waypoint x="2295" y="1794" />
+        <di:waypoint x="2390" y="1794" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2268" y="1800" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qvz4aj_di" bpmnElement="Flow_1qvz4aj">
+        <di:waypoint x="2490" y="1794" />
+        <di:waypoint x="2532" y="1794" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04r89xl_di" bpmnElement="Flow_04r89xl">
+        <di:waypoint x="2490" y="1673" />
+        <di:waypoint x="2532" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ui8t3p_di" bpmnElement="Flow_0ui8t3p">
+        <di:waypoint x="1750" y="1673" />
+        <di:waypoint x="1810" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gfcn6g_di" bpmnElement="Flow_1gfcn6g">
+        <di:waypoint x="1615" y="1673" />
+        <di:waypoint x="1650" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1wykq0p_di" bpmnElement="Flow_1wykq0p">
+        <di:waypoint x="2175" y="1673" />
+        <di:waypoint x="2220" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1vgjvcy_di" bpmnElement="Flow_1vgjvcy">
+        <di:waypoint x="1590" y="1698" />
+        <di:waypoint x="1590" y="1774" />
+        <di:waypoint x="2150" y="1774" />
+        <di:waypoint x="2150" y="1698" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1837" y="1790" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1cn0p8j_di" bpmnElement="Flow_1cn0p8j">
+        <di:waypoint x="1910" y="1673" />
+        <di:waypoint x="1970" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uaz4mg_di" bpmnElement="Flow_0uaz4mg">
+        <di:waypoint x="2070" y="1673" />
+        <di:waypoint x="2125" y="1673" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Gateway_1m7a375_di" bpmnElement="Gateway_0qsgcpl">
+        <dc:Bounds x="6285" y="915" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1jzzmdf_di" bpmnElement="Gateway_1jzzmdf" isMarkerVisible="true">
+        <dc:Bounds x="6285" y="675" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0y5dth4_di" bpmnElement="Activity_0y5dth4" isExpanded="true">
+        <dc:Bounds x="5620" y="600" width="350" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1jp2ixs_di" bpmnElement="Event_1jp2ixs">
+        <dc:Bounds x="5902" y="662" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1tm0xyq_di" bpmnElement="Event_1tm0xyq">
+        <dc:Bounds x="5652" y="662" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_019icyq_di" bpmnElement="Activity_019icyq">
+        <dc:Bounds x="5740" y="640" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1ud3oal_di" bpmnElement="Flow_1ud3oal">
+        <di:waypoint x="5840" y="680" />
+        <di:waypoint x="5902" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00dyv8g_di" bpmnElement="Flow_00dyv8g">
+        <di:waypoint x="5688" y="680" />
+        <di:waypoint x="5740" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BPMNShape_1nxyosr" bpmnElement="Activity_0dp0k1l" isExpanded="true">
+        <dc:Bounds x="5720" y="260" width="330" height="169" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0d9vsg2" bpmnElement="Event_01brmiq">
+        <dc:Bounds x="5762" y="330" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1g2wfxa" bpmnElement="Activity_1lwizlj">
+        <dc:Bounds x="5850" y="308" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_13fszvj" bpmnElement="Event_0fnan63">
+        <dc:Bounds x="5992" y="330" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_1c42rbi" bpmnElement="Flow_0mb5yp6">
+        <di:waypoint x="5798" y="348" />
+        <di:waypoint x="5850" y="348" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_12w3xz2" bpmnElement="Flow_1oc4yxu">
+        <di:waypoint x="5950" y="348" />
+        <di:waypoint x="5992" y="348" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_1jxq5d3_di" bpmnElement="Event_1jxq5d3">
+        <dc:Bounds x="2834" y="1692" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0l657q3_di" bpmnElement="Flow_0l657q3">
+        <di:waypoint x="1098" y="1420" />
+        <di:waypoint x="1205" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08600gm_di" bpmnElement="Flow_08600gm">
+        <di:waypoint x="1230" y="1445" />
+        <di:waypoint x="1230" y="1750" />
+        <di:waypoint x="1310" y="1750" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1243" y="1683" width="53" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1vrzsj3_di" bpmnElement="Flow_1vrzsj3">
+        <di:waypoint x="1230" y="1395" />
+        <di:waypoint x="1230" y="1210" />
+        <di:waypoint x="2635" y="1210" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1314" y="1193" width="73" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0so3akc_di" bpmnElement="Flow_0so3akc">
+        <di:waypoint x="285" y="1420" />
+        <di:waypoint x="315" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0217x7e_di" bpmnElement="Flow_0217x7e">
+        <di:waypoint x="340" y="1395" />
+        <di:waypoint x="340" y="720" />
+        <di:waypoint x="622" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_119z76l_di" bpmnElement="Flow_119z76l">
+        <di:waypoint x="365" y="1420" />
+        <di:waypoint x="410" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ml5elz_di" bpmnElement="Flow_0ml5elz">
+        <di:waypoint x="760" y="1420" />
+        <di:waypoint x="895" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1rt1tc4_di" bpmnElement="Flow_1rt1tc4">
+        <di:waypoint x="920" y="1395" />
+        <di:waypoint x="920" y="1060" />
+        <di:waypoint x="2985" y="1060" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1039" y="983" width="65" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_056ktry_di" bpmnElement="Flow_056ktry">
+        <di:waypoint x="945" y="1420" />
+        <di:waypoint x="1062" y="1420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="954" y="1436" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0f848ae_di" bpmnElement="Flow_0f848ae">
+        <di:waypoint x="920" y="1445" />
+        <di:waypoint x="920" y="1750" />
+        <di:waypoint x="1310" y="1750" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="937" y="1723" width="82" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0k18wmk_di" bpmnElement="Flow_0k18wmk">
+        <di:waypoint x="658" y="720" />
+        <di:waypoint x="1082" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gqflg2_di" bpmnElement="Flow_1gqflg2">
+        <di:waypoint x="5450" y="675" />
+        <di:waypoint x="5450" y="500" />
+        <di:waypoint x="5475" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00gbkmt_di" bpmnElement="Flow_00gbkmt">
+        <di:waypoint x="5475" y="700" />
+        <di:waypoint x="5620" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5510" y="645" width="59" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10ib6y8_di" bpmnElement="Flow_10ib6y8">
+        <di:waypoint x="5970" y="700" />
+        <di:waypoint x="6285" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_102cj1j_di" bpmnElement="Flow_102cj1j">
+        <di:waypoint x="2852" y="1185" />
+        <di:waypoint x="2852" y="1060" />
+        <di:waypoint x="2985" y="1060" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1m7xy2u_di" bpmnElement="Flow_1m7xy2u">
+        <di:waypoint x="3010" y="1725" />
+        <di:waypoint x="3010" y="1085" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2937" y="1266" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uhij6g_di" bpmnElement="Flow_0uhij6g">
+        <di:waypoint x="3035" y="1060" />
+        <di:waypoint x="3510" y="1060" />
+        <di:waypoint x="3510" y="1195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_066nzjy_di" bpmnElement="Flow_066nzjy">
+        <di:waypoint x="2685" y="1210" />
+        <di:waypoint x="2827" y="1210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0rsgjl0_di" bpmnElement="Flow_0rsgjl0">
+        <di:waypoint x="2852" y="1692" />
+        <di:waypoint x="2852" y="1235" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2747" y="1273" width="66" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ueqnty_di" bpmnElement="Flow_1ueqnty">
+        <di:waypoint x="2685" y="1750" />
+        <di:waypoint x="2801" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05t429u_di" bpmnElement="Flow_05t429u">
+        <di:waypoint x="2901" y="1750" />
+        <di:waypoint x="2985" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0tzg68d_di" bpmnElement="Flow_0tzg68d">
+        <di:waypoint x="3510" y="1725" />
+        <di:waypoint x="3510" y="1245" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3431" y="1266" width="59" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_169wvsh_di" bpmnElement="Flow_169wvsh">
+        <di:waypoint x="3535" y="1220" />
+        <di:waypoint x="3615" y="1220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1188c0c_di" bpmnElement="Flow_1188c0c">
+        <di:waypoint x="3430" y="1750" />
+        <di:waypoint x="3485" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0t70ofs_di" bpmnElement="Flow_0t70ofs">
+        <di:waypoint x="3535" y="1750" />
+        <di:waypoint x="3822" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1883bkv_di" bpmnElement="Flow_1883bkv">
+        <di:waypoint x="3640" y="1195" />
+        <di:waypoint x="3640" y="1110" />
+        <di:waypoint x="3750" y="1110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3654" y="1090" width="71" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0k9yn08_di" bpmnElement="Flow_0k9yn08">
+        <di:waypoint x="3665" y="1220" />
+        <di:waypoint x="4235" y="1220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1bpfbtw_di" bpmnElement="Flow_1bpfbtw">
+        <di:waypoint x="4140" y="1110" />
+        <di:waypoint x="4260" y="1110" />
+        <di:waypoint x="4260" y="1195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1wlmdel_di" bpmnElement="Flow_1wlmdel">
+        <di:waypoint x="4285" y="1220" />
+        <di:waypoint x="4353" y="1220" />
+        <di:waypoint x="4353" y="930" />
+        <di:waypoint x="4420" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0rw48z0_di" bpmnElement="Flow_0rw48z0">
+        <di:waypoint x="3035" y="1750" />
+        <di:waypoint x="3080" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0l6ucwf_di" bpmnElement="Flow_0l6ucwf">
+        <di:waypoint x="4730" y="930" />
+        <di:waypoint x="4850" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0x9r4dk_di" bpmnElement="Flow_0x9r4dk">
+        <di:waypoint x="5450" y="955" />
+        <di:waypoint x="5450" y="1160" />
+        <di:waypoint x="5520" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18eg93o_di" bpmnElement="Flow_18eg93o">
+        <di:waypoint x="6250" y="1160" />
+        <di:waypoint x="6310" y="1160" />
+        <di:waypoint x="6310" y="965" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08sky69_di" bpmnElement="Flow_08sky69">
+        <di:waypoint x="5475" y="930" />
+        <di:waypoint x="5650" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1m7xqze_di" bpmnElement="Flow_1m7xqze">
+        <di:waypoint x="6100" y="940" />
+        <di:waypoint x="6285" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0m49mqu_di" bpmnElement="Flow_0m49mqu">
+        <di:waypoint x="5120" y="930" />
+        <di:waypoint x="5235" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1p6exd4_di" bpmnElement="Flow_1p6exd4">
+        <di:waypoint x="5285" y="930" />
+        <di:waypoint x="5425" y="930" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5312" y="903" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1b69b0f_di" bpmnElement="Flow_1b69b0f">
+        <di:waypoint x="1410" y="1750" />
+        <di:waypoint x="1450" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1p3wiqm_di" bpmnElement="Flow_1p3wiqm">
+        <di:waypoint x="2660" y="1725" />
+        <di:waypoint x="2660" y="1235" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2663" y="1231" width="88" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11df9eg_di" bpmnElement="Flow_11df9eg">
+        <di:waypoint x="2600" y="1750" />
+        <di:waypoint x="2635" y="1750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13vvvtg_di" bpmnElement="Flow_13vvvtg">
+        <di:waypoint x="6335" y="940" />
+        <di:waypoint x="6385" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ixu6gg_di" bpmnElement="Flow_1ixu6gg">
+        <di:waypoint x="6435" y="940" />
+        <di:waypoint x="6602" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0l0m6la_di" bpmnElement="Flow_0l0m6la">
+        <di:waypoint x="6335" y="700" />
+        <di:waypoint x="6400" y="700" />
+        <di:waypoint x="6400" y="925" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0u7na7r_di" bpmnElement="Flow_0u7na7r">
+        <di:waypoint x="5525" y="500" />
+        <di:waypoint x="6200" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0b9dc0p_di" bpmnElement="Flow_0b9dc0p">
+        <di:waypoint x="5500" y="475" />
+        <di:waypoint x="5500" y="345" />
+        <di:waypoint x="5550" y="345" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5511" y="433" width="58" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13xlt81_di" bpmnElement="Flow_13xlt81">
+        <di:waypoint x="6250" y="500" />
+        <di:waypoint x="6310" y="500" />
+        <di:waypoint x="6310" y="675" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1t3wg13_di" bpmnElement="Flow_1t3wg13">
+        <di:waypoint x="6190" y="350" />
+        <di:waypoint x="6225" y="350" />
+        <di:waypoint x="6225" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dw28ao_di" bpmnElement="Flow_0dw28ao">
+        <di:waypoint x="5260" y="905" />
+        <di:waypoint x="5260" y="700" />
+        <di:waypoint x="5425" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0odacy8_di" bpmnElement="Flow_0odacy8">
+        <di:waypoint x="5650" y="345" />
+        <di:waypoint x="5720" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0929zvc_di" bpmnElement="Flow_0929zvc">
+        <di:waypoint x="6050" y="350" />
+        <di:waypoint x="6090" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_1rv0p6f_di" bpmnElement="TextAnnotation_1rv0p6f">
+        <dc:Bounds x="500" y="600" width="100" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_0vjo4hb_di" bpmnElement="Association_0vjo4hb">
+        <di:waypoint x="628" y="706" />
+        <di:waypoint x="595" y="668" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

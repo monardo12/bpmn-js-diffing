@@ -59,11 +59,8 @@ module.exports = function(grunt) {
     browserify: {
       options: {
         browserifyOptions: {
-          builtins: false
-        },
-        bundleOptions: {
+          builtins: false,
           detectGlobals: false,
-          insertGlobalVars: [],
           debug: true
         }
       },

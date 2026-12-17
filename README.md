@@ -79,14 +79,19 @@ npm test
 
 ### Run Demo App
 
-To run the demo application locally:
+To run the demo application locally (serve from the package root so `resources/` and `assets/` resolve):
 
 ```bash
-npx serve
+python3 -m http.server 3000
 ```
 
 Then open `http://localhost:3000/app/index.html` in your browser.
-This ensures that the `resources/` and `assets/` directories, located outside the `app/` folder, are correctly loaded.
+
+After changing the differ under `lib/`, rebuild the browser bundle:
+
+```bash
+npm run build:diffing
+```
 
 
 ## License
